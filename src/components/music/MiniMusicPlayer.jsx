@@ -59,6 +59,7 @@ export function MiniMusicPlayer() {
 
       <button
         type="button"
+        data-music-control="true"
         onClick={togglePlay}
         aria-label={isPlaying ? 'Pause music' : 'Play music'}
         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-burgundy text-ivory transition hover:bg-burgundy-deep ${
@@ -70,6 +71,7 @@ export function MiniMusicPlayer() {
 
       <button
         type="button"
+        data-music-control="true"
         onClick={toggleMute}
         aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-cream hover:text-burgundy"

@@ -21,9 +21,13 @@ export function MusicPlayerProvider({ children }) {
   const tracksRef = useRef([]);
   const currentTrackRef = useRef(null);
   const userPausedRef = useRef(false);
+  const volumeRef = useRef(0.75);
+  const isMutedRef = useRef(false);
 
   tracksRef.current = tracks;
   currentTrackRef.current = currentTrack;
+  volumeRef.current = volume;
+  isMutedRef.current = isMuted;
 
   const stopProgressLoop = useCallback(() => {
     if (rafRef.current) {
@@ -71,7 +75,7 @@ export function MusicPlayerProvider({ children }) {
         html5: true,
         autoplay: Boolean(autoStart && !userPausedRef.current),
         loop: singleTrack,
-        volume: isMuted ? 0 : volume,
+        volume: isMutedRef.current ? 0 : volumeRef.current,
         onload: () => {
           setIsLoadingTrack(false);
           setDuration(sound.duration() || 0);
@@ -114,19 +118,12 @@ export function MusicPlayerProvider({ children }) {
           if (!userPausedRef.current) {
             setAutoplayBlocked(true);
           }
-          if (sound.once) {
-            sound.once('unlock', () => {
-              if (!userPausedRef.current) {
-                sound.play();
-              }
-            });
-          }
         },
       });
 
       howlRef.current = sound;
     },
-    [isMuted, startProgressLoop, stopProgressLoop, volume]
+    [startProgressLoop, stopProgressLoop]
   );
 
   const fetchTracks = useCallback(() => {
@@ -152,19 +149,19 @@ export function MusicPlayerProvider({ children }) {
     fetchTracks();
     window.addEventListener(STORE_UPDATED_EVENT, fetchTracks);
 
-    // If browser blocks immediate unmuted autoplay on page load,
-    // start playback immediately on the first user interaction anywhere.
-    const gestureEvents = ['pointerdown', 'click', 'touchend', 'keydown'];
-    const startOnGesture = () => {
+    // If browser blocks immediate unmuted autoplay on page load, start playback
+    // on the first click/tap/keydown anywhere (skipping explicit music toggle buttons
+    // so we never collide with togglePlay()).
+    const gestureEvents = ['click', 'touchend', 'keydown'];
+    const startOnGesture = (event) => {
       if (userPausedRef.current) return;
+      if (event?.target?.closest?.('[data-music-control="true"]')) return;
+
       const sound = howlRef.current;
       if (sound && !sound.playing()) {
         sound.play();
       } else if (!sound && tracksRef.current[0]) {
         loadAndPlayTrack(tracksRef.current[0], true);
-      }
-      if (sound?.playing()) {
-        gestureEvents.forEach((evt) => window.removeEventListener(evt, startOnGesture));
       }
     };
 
@@ -200,6 +197,7 @@ export function MusicPlayerProvider({ children }) {
       howlRef.current.pause();
     } else {
       userPausedRef.current = false;
+      setAutoplayBlocked(false);
       howlRef.current.play();
     }
   }, [loadAndPlayTrack]);
@@ -241,31 +239,29 @@ export function MusicPlayerProvider({ children }) {
     setProgress(seconds);
   }, []);
 
-  const setVolume = useCallback(
-    (nextVol) => {
-      const clamped = Math.max(0, Math.min(1, nextVol));
-      setVolumeState(clamped);
-      if (clamped > 0 && isMuted) {
-        setIsMuted(false);
-      }
-      Howler.volume(clamped);
-      if (howlRef.current) {
-        howlRef.current.volume(clamped);
-      }
-    },
-    [isMuted]
-  );
+  const setVolume = useCallback((nextVol) => {
+    const clamped = Math.max(0, Math.min(1, nextVol));
+    setVolumeState(clamped);
+    if (clamped > 0 && isMutedRef.current) {
+      setIsMuted(false);
+      Howler.mute(false);
+    }
+    Howler.volume(clamped);
+    if (howlRef.current) {
+      howlRef.current.volume(clamped);
+    }
+  }, []);
 
   const toggleMute = useCallback(() => {
     setIsMuted((prev) => {
       const next = !prev;
       Howler.mute(next);
       if (howlRef.current) {
-        howlRef.current.volume(next ? 0 : volume);
+        howlRef.current.volume(next ? 0 : volumeRef.current);
       }
       return next;
     });
-  }, [volume]);
+  }, []);
 
   const startRevealSoundtrack = useCallback(() => {
     const active = currentTrackRef.current || tracksRef.current[0];

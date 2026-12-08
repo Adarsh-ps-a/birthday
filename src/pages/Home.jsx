@@ -207,6 +207,7 @@ export default function Home() {
 
             <button
               type="button"
+              data-music-control="true"
               onClick={togglePlay}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-champagne/60 bg-charcoal/45 px-6 py-4 text-sm font-medium tracking-wide text-ivory backdrop-blur-md shadow-soft transition-all duration-300 hover:border-champagne hover:bg-charcoal/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
               aria-label={isPlaying ? 'Pause background soundtrack' : 'Play background soundtrack'}

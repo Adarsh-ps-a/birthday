@@ -145,6 +145,7 @@ export default function Music() {
 
                   <button
                     type="button"
+                    data-music-control="true"
                     onClick={togglePlay}
                     disabled={isLoadingTrack}
                     aria-label={isPlaying ? 'Pause' : 'Play'}
@@ -170,6 +171,7 @@ export default function Music() {
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"
+                    data-music-control="true"
                     onClick={toggleMute}
                     aria-label={isMuted ? 'Unmute' : 'Mute'}
                     className="rounded-full p-2 text-ivory/80 hover:bg-ivory/10 hover:text-ivory"
@@ -206,6 +208,7 @@ export default function Music() {
                 <button
                   key={track.id}
                   type="button"
+                  data-music-control="true"
                   onClick={() => playTrack(track)}
                   className={`flex w-full items-center justify-between gap-4 rounded-xl px-3 py-3.5 text-left transition ${
                     active ? 'bg-blush-soft/70' : 'hover:bg-cream/60'
