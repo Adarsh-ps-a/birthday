@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchRevealStatus } from '../services/revealService';
 import { STORE_UPDATED_EVENT } from '../services/localStore';
-import { getCountdownParts } from '../utils/dateUtils';
+import { getCountdownParts, parseDateInTimezone } from '../utils/dateUtils';
 
 export function useBirthdayUnlock({ preview = false, includePayload = false } = {}) {
   const [status, setStatus] = useState({
@@ -58,7 +58,7 @@ export function useBirthdayUnlock({ preview = false, includePayload = false } = 
   useEffect(() => {
     if (!status.targetIso) return undefined;
 
-    const targetMs = new Date(status.targetIso).getTime();
+    const targetMs = parseDateInTimezone(status.targetIso, status.timezone);
     if (Number.isNaN(targetMs)) return undefined;
 
     const updateTick = () => {
@@ -74,7 +74,7 @@ export function useBirthdayUnlock({ preview = false, includePayload = false } = 
     updateTick();
     const timer = setInterval(updateTick, 1000);
     return () => clearInterval(timer);
-  }, [checkUnlock, status.targetIso, status.unlocked]);
+  }, [checkUnlock, status.targetIso, status.timezone, status.unlocked]);
 
   return {
     ...status,

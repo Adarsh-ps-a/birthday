@@ -1,20 +1,25 @@
 import { getStoryStore, isAdminUnlocked } from './localStore';
+import { parseDateInTimezone } from '../utils/dateUtils';
 
 /**
- * Evaluates birthday unlock status against the configured birthday_date,
- * reveal_enabled, and optional admin preview mode.
+ * Evaluates birthday unlock status against the configured birthday_date & timezone.
+ * Automatically enables the reveal & preview once the configured date/time arrives.
  */
 export async function fetchRevealStatus({ preview = false, includePayload = false } = {}) {
   const { settings, revealPhotos } = getStoryStore();
-  const targetMs = new Date(settings.birthday_date).getTime();
+  const timezone = settings.timezone || 'Asia/Kolkata';
+  const targetMs = parseDateInTimezone(settings.birthday_date, timezone);
   const nowMs = Date.now();
 
   const timeReached = !Number.isNaN(targetMs) && nowMs >= targetMs;
   const naturallyUnlocked = Boolean(settings.reveal_enabled) && timeReached;
-  const isAdminPreview =
+  const manualPreview =
     Boolean(settings.reveal_preview_enabled) || (Boolean(preview) && isAdminUnlocked());
 
-  const unlocked = naturallyUnlocked || isAdminPreview;
+  // Based on the configured date, auto-enable reveal/preview as soon as birthday_date arrives
+  const unlocked = naturallyUnlocked || manualPreview || timeReached;
+  const isAdminPreview = manualPreview && !timeReached;
+
   const activePhotos = (revealPhotos || [])
     .filter((p) => p.is_active !== false)
     .sort((a, b) => (a.display_order || 0) - (b.display_order || 0));
@@ -22,10 +27,13 @@ export async function fetchRevealStatus({ preview = false, includePayload = fals
   return {
     unlocked,
     isAdminPreview,
+    autoEnabledByDate: timeReached,
     revealEnabled: Boolean(settings.reveal_enabled),
     serverNowIso: new Date(nowMs).toISOString(),
-    targetIso: settings.birthday_date,
-    timezone: settings.timezone || 'Asia/Kolkata',
+    targetIso: Number.isNaN(targetMs)
+      ? settings.birthday_date
+      : new Date(targetMs).toISOString(),
+    timezone,
     ...(includePayload && unlocked
       ? {
           finalRevealTitle: settings.final_reveal_title,

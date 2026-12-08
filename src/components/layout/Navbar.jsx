@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Heart, Lock, Menu, Music2, X } from 'lucide-react';
+import { Heart, Lock, Menu, Music2, Sparkles, X } from 'lucide-react';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
+import { useBirthdayUnlock } from '../../hooks/useBirthdayUnlock';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Welcome' },
@@ -17,6 +18,10 @@ export function Navbar({ dark = false }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { settings } = useSiteSettings();
+  const { unlocked: revealUnlocked } = useBirthdayUnlock({
+    preview: false,
+    includePayload: false,
+  });
 
   const isHome = pathname === '/';
   const overlayMode = isHome && !scrolled && !mobileOpen && !dark;
@@ -106,7 +111,8 @@ export function Navbar({ dark = false }) {
               }`
             }
           >
-            <Lock className="h-3 w-3" />
+            <Lock className={revealUnlocked ? 'hidden' : 'h-3 w-3'} />
+            <Sparkles className={revealUnlocked ? 'h-3 w-3 text-champagne-dark' : 'hidden'} />
             Reveal
           </NavLink>
         </nav>
@@ -175,7 +181,11 @@ export function Navbar({ dark = false }) {
                 }`
               }
             >
-              <Lock className="h-3.5 w-3.5" />
+              {revealUnlocked ? (
+                <Sparkles className="h-3.5 w-3.5 text-champagne-dark" />
+              ) : (
+                <Lock className="h-3.5 w-3.5" />
+              )}
               Final Reveal
             </NavLink>
           </div>

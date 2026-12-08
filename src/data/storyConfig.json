@@ -94,6 +94,14 @@
       "is_active": true
     },
     {
+      "id": "surp-2",
+      "title": "Little Promise Coupon",
+      "content": "Redeemable anytime: one uninterrupted weekend breakfast made exactly the way you love.",
+      "surprise_type": "wish",
+      "media_url": null,
+      "is_active": true
+    },
+    {
       "id": "surp-3",
       "title": "A Favorite Frame",
       "content": "Remember this moment? Some photographs hold an entire feeling inside them.",
