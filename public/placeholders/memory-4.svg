@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E1B24"/>
+      <stop offset="55%" stop-color="#5C1E2B"/>
+      <stop offset="100%" stop-color="#28161B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg4)"/>
+  <rect x="64" y="64" width="672" height="872" rx="16" stroke="#C9A96E" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="400" cy="410" r="150" stroke="#DFC694" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="400" cy="410" r="105" stroke="#F2DCDC" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="6 8"/>
+  <path d="M400 350 L414 396 L460 410 L414 424 L400 470 L386 424 L340 410 L386 396 Z" fill="#DFC694" fill-opacity="0.72"/>
+  <text x="400" y="755" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#FAF6F0" fill-opacity="0.9">Chapter IV · Evening Promise</text>
+  <text x="400" y="805" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="4" fill="#DFC694" fill-opacity="0.78">REPLACE WITH YOUR PHOTO</text>
+</svg>

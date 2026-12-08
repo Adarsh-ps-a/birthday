@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFE5DA"/>
+      <stop offset="50%" stop-color="#E4D4C3"/>
+      <stop offset="100%" stop-color="#C9A96E" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg2)"/>
+  <rect x="64" y="64" width="672" height="872" rx="16" stroke="#5C1E2B" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M120 620 Q280 510 420 580 T700 540" stroke="#A6874E" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+  <path d="M120 660 Q300 570 460 625 T700 595" stroke="#C48B8E" stroke-opacity="0.4" stroke-width="1.5" fill="none"/>
+  <circle cx="520" cy="340" r="110" fill="#FAF6F0" fill-opacity="0.65"/>
+  <circle cx="520" cy="340" r="145" stroke="#C9A96E" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="400" y="755" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#5C1E2B" fill-opacity="0.82">Chapter II · Golden Horizon</text>
+  <text x="400" y="805" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="4" fill="#6E5E5E" fill-opacity="0.8">REPLACE WITH YOUR PHOTO</text>
+</svg>

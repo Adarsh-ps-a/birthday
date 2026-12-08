@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6EDE4"/>
+      <stop offset="55%" stop-color="#EAD8D4"/>
+      <stop offset="100%" stop-color="#D8B8BA"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#FFFBF5" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFFBF5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg1)"/>
+  <circle cx="400" cy="380" r="320" fill="url(#glow1)"/>
+  <rect x="64" y="64" width="672" height="872" rx="16" stroke="#C9A96E" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M230 610 C275 470, 355 370, 400 280 C445 370, 525 470, 570 610" stroke="#5C1E2B" stroke-opacity="0.22" stroke-width="2" fill="none"/>
+  <path d="M400 280 C360 340, 310 380, 265 405 C325 415, 370 390, 400 350 C430 390, 475 415, 535 405 C490 380, 440 340, 400 280 Z" fill="#C48B8E" fill-opacity="0.32"/>
+  <circle cx="400" cy="490" r="88" stroke="#C9A96E" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="400" y="755" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#5C1E2B" fill-opacity="0.82">Chapter I · First Light</text>
+  <text x="400" y="805" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="4" fill="#6E5E5E" fill-opacity="0.8">REPLACE WITH YOUR PHOTO</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" fill="none">
+  <rect width="1200" height="850" fill="#EFE4D8"/>
+  <rect x="48" y="48" width="1104" height="754" rx="20" fill="#FAF6F0" stroke="#C48B8E" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M180 540 Q420 340 640 460 T1020 380" stroke="#C9A96E" stroke-width="2" stroke-opacity="0.65" fill="none"/>
+  <circle cx="600" cy="360" r="120" fill="#F2DCDC" fill-opacity="0.5"/>
+  <text x="600" y="640" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#5C1E2B">Weekend Stillness</text>
+  <text x="600" y="690" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="4" fill="#6E5E5E">GALLERY PLACEHOLDER II</text>
+</svg>

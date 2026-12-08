@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF6F0"/>
+      <stop offset="60%" stop-color="#F2DCDC"/>
+      <stop offset="100%" stop-color="#E3C3C4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg3)"/>
+  <rect x="64" y="64" width="672" height="872" rx="16" stroke="#C9A96E" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="210" y="210" width="380" height="440" rx="190" stroke="#5C1E2B" stroke-opacity="0.24" stroke-width="1.5"/>
+  <rect x="240" y="240" width="320" height="380" rx="160" fill="#FAF6F0" fill-opacity="0.55"/>
+  <path d="M400 320 C380 355, 345 385, 345 430 C345 465, 370 490, 400 490 C430 490, 455 465, 455 430 C455 385, 420 355, 400 320 Z" fill="#C48B8E" fill-opacity="0.38"/>
+  <text x="400" y="755" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#5C1E2B" fill-opacity="0.82">Chapter III · Quiet Mornings</text>
+  <text x="400" y="805" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="4" fill="#6E5E5E" fill-opacity="0.8">REPLACE WITH YOUR PHOTO</text>
+</svg>

@@ -1,0 +1,285 @@
+{
+  "settings": {
+    "id": "site-settings",
+    "wife_name": "Akhi..",
+    "hero_subtitle": "Written in Moments, Kept for Always",
+    "hero_video_url": "/placeholders/assets/IMG_6855.mov",
+    "hero_message": "Every season with you feels like home. Move slowly through these pages—each memory, note, and melody was gathered just for you.",
+    "story_intro_title": "How Our Story Unfolded",
+    "story_intro_text": "Not a grand timeline of dates, just the small, luminous moments that turned ordinary days into my favorite life.",
+    "birthday_date": "2026-12-10T00:00:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "reveal_enabled": true,
+    "reveal_preview_enabled": false,
+    "final_reveal_title": "Happy Birthday, Akhi.",
+    "final_message": "You stepped into my life like a song I didn’t know I was missing, and somehow, you became the rhythm of every day since. Through busy work weeks and lazy Sunday mornings, quiet conversations and unexpected adventures, you’ve given me a kind of calm I never knew I was searching for. Thank you for the way you still surprise me, for the comfort of your presence, and for every moment you choose to share with me. Every chapter with you feels like coming home. Happy Birthday — may your year be as beautiful, bright, and full of joy as you make mine. I’m so incredibly lucky to have you.",
+    "final_closing_signature": "Forever yours",
+    "final_photo_id": "reveal-6"
+  },
+  "memories": [
+    {
+      "id": "mem-1",
+      "title": "The Day Everything Shifted",
+      "description": "The day I first met you, it felt like a calm melody began playing in the background of my life. I still remember the way you looked that day—warm, thoughtful, and completely captivating. From that first conversation, I knew there was something special in the air between us. It wasn’t a sudden storm, but a gentle shift that quietly rearranged my world. I still find myself smiling when I think back to that day, to the beginning of everything that has brought me so much joy and belonging. It’s one of those moments that stays with you, a quiet landmark in time that reminds you how beautifully life can change in an instant.",
+      "image_url": "/placeholders/assets/memory-1.jpg",
+      "memory_date": "2023-04-14",
+      "location": "",
+      "personal_note": "I still remember the exact way you laughed that day.",
+      "sort_order": 1,
+      "is_active": true
+    },
+    {
+      "id": "mem-2",
+      "title": "Our First Little Escape",
+      "description": "A weekend trip, a long drive, or a quiet walk where time seemed to pause just for the two of us.",
+      "image_url": "/placeholders/assets/IMG_3868.jpg",
+      "memory_date": "2024-01-20",
+      "location": "[Favorite Getaway]",
+      "personal_note": "You made every detour feel like the best part of the plan.",
+      "sort_order": 2,
+      "is_active": true
+    },
+    {
+      "id": "mem-3",
+      "title": "Wide Horizons Together",
+      "description": "One of those calm, golden afternoons where simply standing beside you felt like everything.",
+      "image_url": "/placeholders/assets/memory3.JPG",
+      "memory_date": "2024-06-15",
+      "location": "[Special Place]",
+      "personal_note": "Every view looks softer and brighter with you in the frame.",
+      "sort_order": 3,
+      "is_active": true
+    },
+    {
+      "id": "mem-4",
+      "title": "Quiet Mornings & Shared Joy",
+      "description": "The everyday rituals and unhurried conversations that quietly became my favorite part of life.",
+      "image_url": "/placeholders/assets/DDF8B8CD-6F28-4752-8A9D-74F096A6E619_1_105_c.jpeg",
+      "memory_date": "2024-10-08",
+      "location": "Home",
+      "personal_note": "This is still my favorite chapter of any week.",
+      "sort_order": 4,
+      "is_active": true
+    },
+    {
+      "id": "mem-5",
+      "title": "Laughter Caught on Film",
+      "description": "A candid moment worth keeping forever—edit this description in src/data/storyConfig.json anytime.",
+      "image_url": "/placeholders/assets/photo_2026-12-09%2002.41.27.jpeg",
+      "memory_date": "2025-02-14",
+      "location": "[Location]",
+      "personal_note": "Your smile here still stops me in my tracks.",
+      "sort_order": 5,
+      "is_active": true
+    },
+    {
+      "id": "mem-6",
+      "title": "Stepping Into a New Year",
+      "description": "Every year ahead feels richer, warmer, and fuller because we get to walk through it together.",
+      "image_url": "/placeholders/assets/photo_2026-12-09%2002.41.41.jpeg",
+      "memory_date": "2025-11-18",
+      "location": "[Special Evening]",
+      "personal_note": "Here is to everything still ahead of us.",
+      "sort_order": 6,
+      "is_active": true
+    }
+  ],
+  "surprises": [
+    {
+      "id": "surp-1",
+      "title": "A Quiet Truth",
+      "content": "No matter how busy the day gets, hearing your voice is always my favorite exhale.",
+      "surprise_type": "compliment",
+      "media_url": null,
+      "is_active": true
+    },
+    {
+      "id": "surp-3",
+      "title": "A Favorite Frame",
+      "content": "Remember this moment? Some photographs hold an entire feeling inside them.",
+      "surprise_type": "photo",
+      "media_url": "/placeholders/assets/photo_2026-12-09%2002.41.49.jpeg",
+      "is_active": true
+    },
+    {
+      "id": "surp-4",
+      "title": "A Golden Afternoon",
+      "content": "You bring warmth, grace, and quiet magic into every ordinary day we share.",
+      "surprise_type": "memory",
+      "media_url": "/placeholders/assets/photo_2026-12-09%2002.41.54.jpeg",
+      "is_active": true
+    }
+  ],
+  "musicTracks": [
+    {
+      "id": "track-1",
+      "title": "Manam Mozhiyil Pesum",
+      "artist": "Our Soundtrack",
+      "audio_url": "/placeholders/assets/Manam-mozhiyil-pesum.mp3",
+      "artwork_url": "/placeholders/assets/memory-1.jpg",
+      "section": "main",
+      "sort_order": 1,
+      "is_active": true
+    }
+  ],
+  "galleryPhotos": [
+    {
+      "id": "gal-1",
+      "title": "First Light",
+      "caption": "",
+      "image_url": "/placeholders/assets/memory-1.jpg",
+      "aspect_ratio": "portrait",
+      "sort_order": 1,
+      "is_active": true
+    },
+    {
+      "id": "gal-2",
+      "title": "Open Skies",
+      "caption": "",
+      "image_url": "/placeholders/assets/memory3.JPG",
+      "aspect_ratio": "landscape",
+      "sort_order": 2,
+      "is_active": true
+    },
+    {
+      "id": "gal-3",
+      "title": "Golden Portrait",
+      "caption": "",
+      "image_url": "/placeholders/assets/IMG_3868.jpg",
+      "aspect_ratio": "portrait",
+      "sort_order": 3,
+      "is_active": true
+    },
+    {
+      "id": "gal-4",
+      "title": "Soft Afternoon",
+      "caption": "",
+      "image_url": "/placeholders/assets/DDF8B8CD-6F28-4752-8A9D-74F096A6E619_1_105_c.jpeg",
+      "aspect_ratio": "portrait",
+      "sort_order": 4,
+      "is_active": true
+    },
+    {
+      "id": "gal-5",
+      "title": "Warm Smile",
+      "caption": "",
+      "image_url": "/placeholders/assets/photo_2026-12-09%2002.41.27.jpeg",
+      "aspect_ratio": "portrait",
+      "sort_order": 5,
+      "is_active": true
+    },
+    {
+      "id": "gal-6",
+      "title": "Side by Side",
+      "caption": "",
+      "image_url": "/placeholders/assets/photo_2026-12-09%2002.41.41.jpeg",
+      "aspect_ratio": "portrait",
+      "sort_order": 6,
+      "is_active": true
+    },
+    {
+      "id": "gal-7",
+      "title": "Quiet Elegance",
+      "caption": "",
+      "image_url": "/placeholders/assets/photo_2026-12-09%2002.41.49.jpeg",
+      "aspect_ratio": "portrait",
+      "sort_order": 7,
+      "is_active": true
+    },
+    {
+      "id": "gal-8",
+      "title": "Together in Frame",
+      "caption": "",
+      "image_url": "/placeholders/assets/photo_2026-12-09%2002.41.54.jpeg",
+      "aspect_ratio": "landscape",
+      "sort_order": 8,
+      "is_active": true
+    },
+    {
+      "id": "gal-9",
+      "title": "Evening Glow",
+      "caption": "",
+      "image_url": "/placeholders/assets/photo_2026-12-09%2002.42.00.jpeg",
+      "aspect_ratio": "portrait",
+      "sort_order": 9,
+      "is_active": true
+    },
+    {
+      "id": "gal-10",
+      "title": "Favorite Moment",
+      "caption": "",
+      "image_url": "/placeholders/assets/photo_2026-12-09%2002.42.04.jpeg",
+      "aspect_ratio": "portrait",
+      "sort_order": 10,
+      "is_active": true
+    },
+    {
+      "id": "gal-11",
+      "title": "Timeless Keepsake",
+      "caption": "",
+      "image_url": "/placeholders/assets/photo_2026-12-09%2002.42.11.jpeg",
+      "aspect_ratio": "portrait",
+      "sort_order": 11,
+      "is_active": true
+    },
+    {
+      "id": "gal-12",
+      "title": "Always You",
+      "caption": "",
+      "image_url": "/placeholders/assets/photo_2026-12-09%2002.42.18.jpeg",
+      "aspect_ratio": "portrait",
+      "sort_order": 12,
+      "is_active": true
+    }
+  ],
+  "revealPhotos": [
+    {
+      "id": "reveal-1",
+      "url": "/placeholders/assets/photo_2026-12-09%2002.41.54.jpeg",
+      "caption": "Where every favorite story begins.",
+      "photo_date": "Chapter I",
+      "display_order": 1,
+      "is_active": true
+    },
+    {
+      "id": "reveal-2",
+      "url": "/placeholders/assets/photo_2026-12-09%2002.42.00.jpeg",
+      "caption": "Your warmth turns ordinary evenings into memories.",
+      "photo_date": "Chapter II",
+      "display_order": 2,
+      "is_active": true
+    },
+    {
+      "id": "reveal-3",
+      "url": "/placeholders/assets/photo_2026-12-09%2002.42.04.jpeg",
+      "caption": "Every laugh, every quiet look, every mile together.",
+      "photo_date": "Chapter III",
+      "display_order": 3,
+      "is_active": true
+    },
+    {
+      "id": "reveal-4",
+      "url": "/placeholders/assets/photo_2026-12-09%2002.42.11.jpeg",
+      "caption": "So grateful to walk through life beside you.",
+      "photo_date": "Chapter IV",
+      "display_order": 4,
+      "is_active": true
+    },
+    {
+      "id": "reveal-5",
+      "url": "/placeholders/assets/memory3.JPG",
+      "caption": "A horizon full of adventures still waiting for us.",
+      "photo_date": "Chapter V",
+      "display_order": 5,
+      "is_active": true
+    },
+    {
+      "id": "reveal-6",
+      "url": "/placeholders/assets/photo_2026-12-09%2002.42.18.jpeg",
+      "caption": "Happy Birthday—today and always, it is you.",
+      "photo_date": "Today & Always",
+      "display_order": 6,
+      "is_active": true
+    }
+  ]
+}

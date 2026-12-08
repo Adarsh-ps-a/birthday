@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <radialGradient id="vinyl" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5C1E2B"/>
+      <stop offset="55%" stop-color="#221E1E"/>
+      <stop offset="100%" stop-color="#161414"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" rx="40" fill="#1C1818"/>
+  <circle cx="300" cy="300" r="215" fill="url(#vinyl)" stroke="#C9A96E" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="300" cy="300" r="155" stroke="#FAF6F0" stroke-opacity="0.1" stroke-width="1"/>
+  <circle cx="300" cy="300" r="115" stroke="#FAF6F0" stroke-opacity="0.1" stroke-width="1"/>
+  <circle cx="300" cy="300" r="68" fill="#C48B8E"/>
+  <circle cx="300" cy="300" r="14" fill="#161414"/>
+</svg>

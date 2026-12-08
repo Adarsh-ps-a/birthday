@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #FAF6F0;
+    color: #2B2323;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .editorial-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .glass-ivory {
+    background: rgba(250, 246, 240, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(201, 169, 110, 0.24);
+  }
+
+  .glass-cinema {
+    background: rgba(22, 20, 20, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(250, 246, 240, 0.12);
+  }
+
+  .btn-romantic {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-burgundy px-7 py-3.5 text-sm font-medium tracking-wide text-ivory shadow-soft transition-all duration-300 hover:bg-burgundy-deep hover:shadow-editorial focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-ivory disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-champagne {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-champagne/60 bg-ivory/80 px-6 py-3 text-sm font-medium tracking-wide text-burgundy shadow-sm transition-all duration-300 hover:border-champagne hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .input-editorial {
+    @apply w-full rounded-xl border border-champagne/30 bg-white/80 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle transition-colors focus:border-rose-dusty focus:bg-white focus:outline-none focus:ring-2 focus:ring-blush;
+  }
+}
+
+/* Subtle Ken Burns animations for cinematic slideshow */
+@keyframes kenBurnsIn {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes kenBurnsPan {
+  0% {
+    transform: scale(1.06) translate3d(-1.5%, 0.5%, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(1.5%, -1%, 0);
+  }
+}
+
+.animate-ken-burns-in {
+  animation: kenBurnsIn 14s ease-out forwards;
+}
+
+.animate-ken-burns-pan {
+  animation: kenBurnsPan 14s ease-out forwards;
+}
+
+.animate-paused {
+  animation-play-state: paused !important;
+}
