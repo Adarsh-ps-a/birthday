@@ -10,6 +10,7 @@ import { FloatingPetals } from '../components/common/FloatingPetals';
 import { TextReveal } from '../components/animations/TextReveal';
 import { StickyStorySection } from '../components/animations/StickyStorySection';
 import { PhotoCollageAnimation } from '../components/animations/PhotoCollageAnimation';
+import { ChapterNextCard } from '../components/common/ChapterNextCard';
 import { celebrate, prefersReducedMotion } from '../utils/celebration';
 import { getStoryStore, STORE_UPDATED_EVENT } from '../services/localStore';
 
@@ -120,7 +121,7 @@ export default function Home() {
   };
 
   const displayName = settings?.wife_name || '[Her Name]';
-  const heroVideoUrl = settings?.hero_video_url || '/placeholders/assets/IMG_6855.mov';
+  const heroVideoUrl = settings?.hero_video_url || '/placeholders/assets/IMG_6855.mp4';
 
   return (
     <div className="overflow-x-hidden">
@@ -234,12 +235,23 @@ export default function Home() {
 
       <StickyStorySection chapters={STORY_CHAPTERS} />
 
-      <div className="bg-cream/45">
+      <div className="bg-cream/45 pb-16 sm:pb-24">
         <PhotoCollageAnimation
           subtitle="Keepsake Frames"
           title="Small Pieces of a Much Larger Story"
           photos={collagePhotos}
         />
+        <div className="editorial-container">
+          <ChapterNextCard
+            eyebrow="Chapter I"
+            title="Walk Through Our Memories"
+            description="Follow our timeline of photographs, dates, and little personal notes."
+            primaryTo="/memories"
+            primaryLabel="Open Our Memories"
+            secondaryTo="/birthday"
+            secondaryLabel="See Birthday Countdown"
+          />
+        </div>
       </div>
     </div>
   );

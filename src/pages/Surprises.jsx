@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  CheckCircle2,
   Gift,
   Heart,
   Image as ImageIcon,
@@ -13,6 +14,7 @@ import { getStoryStore, STORE_UPDATED_EVENT } from '../services/localStore';
 import { useShakeDetection } from '../hooks/useShakeDetection';
 import { celebrate } from '../utils/celebration';
 import { TextReveal } from '../components/animations/TextReveal';
+import { ChapterNextCard } from '../components/common/ChapterNextCard';
 import { EmptyState } from '../components/common/LoadingState';
 
 const TYPE_META = {
@@ -34,6 +36,7 @@ export default function Surprises() {
   const [surprises, setSurprises] = useState([]);
   const [activeSurprise, setActiveSurprise] = useState(null);
   const [revealedCount, setRevealedCount] = useState(0);
+  const [discoveredIds, setDiscoveredIds] = useState([]);
   const [threshold, setThreshold] = useState(18);
   const seenIdsRef = useRef(new Set());
 
@@ -60,6 +63,7 @@ export default function Surprises() {
 
     const chosen = pool[Math.floor(Math.random() * pool.length)];
     seenIdsRef.current.add(chosen.id);
+    setDiscoveredIds((prev) => (prev.includes(chosen.id) ? prev : [...prev, chosen.id]));
     setActiveSurprise(chosen);
     setRevealedCount((c) => c + 1);
     celebrate('small');
@@ -81,6 +85,10 @@ export default function Surprises() {
     ? TYPE_META[activeSurprise.surprise_type] || TYPE_META.message
     : null;
   const ActiveIcon = activeMeta?.icon || Sparkles;
+
+  const discoveredCount = surprises.filter((s) => discoveredIds.includes(s.id)).length;
+  const allDiscovered = surprises.length > 0 && discoveredCount === surprises.length;
+  const progressPct = surprises.length > 0 ? Math.round((discoveredCount / surprises.length) * 100) : 0;
 
   return (
     <div className="py-16 sm:py-24">
@@ -122,6 +130,28 @@ export default function Surprises() {
                       ? 'Motion permission was declined. You can still reveal surprises with the button below.'
                       : 'Motion listening is active. Shake your phone gently whenever you want a new surprise.'}
               </p>
+
+              {/* Surprise Discovery Progress Tracker */}
+              <div className="mx-auto mt-5 max-w-xs">
+                <div className="flex items-center justify-between text-xs text-ink-muted">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-burgundy">
+                    {allDiscovered && <CheckCircle2 className="h-3.5 w-3.5 text-champagne-dark" />}
+                    {discoveredCount} of {surprises.length} uncovered
+                  </span>
+                  <span>{progressPct}%</span>
+                </div>
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-cream">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-rose-dusty via-champagne to-burgundy transition-all duration-500"
+                    style={{ width: `${progressPct}%` }}
+                  />
+                </div>
+                {allDiscovered && (
+                  <p className="mt-2 text-[11px] text-rose-deep">
+                    All surprises uncovered—tap anytime to revisit a favorite.
+                  </p>
+                )}
+              </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 {requiresPermission && permissionStatus === 'prompt' && (
@@ -223,6 +253,16 @@ export default function Surprises() {
             </AnimatePresence>
           </div>
         )}
+
+        <ChapterNextCard
+          eyebrow="Next Chapter"
+          title="The Midnight Countdown"
+          description="Head over to see when your final birthday surprise unlocks."
+          primaryTo="/birthday"
+          primaryLabel="View Birthday Countdown"
+          secondaryTo="/music"
+          secondaryLabel="Open Music Player"
+        />
       </div>
     </div>
   );

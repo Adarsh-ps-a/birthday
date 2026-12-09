@@ -1,6 +1,7 @@
 import { Disc3, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import { useMusicPlayer } from '../hooks/useMusicPlayer';
 import { TextReveal } from '../components/animations/TextReveal';
+import { ChapterNextCard } from '../components/common/ChapterNextCard';
 import { prefersReducedMotion } from '../utils/celebration';
 
 function formatSeconds(sec) {
@@ -235,6 +236,16 @@ export default function Music() {
             })}
           </div>
         </section>
+
+        <ChapterNextCard
+          eyebrow="Anticipation"
+          title="Check the Birthday Countdown"
+          description="See how close we are to unlocking your private midnight photo reveal."
+          primaryTo="/birthday"
+          primaryLabel="Open Countdown"
+          secondaryTo="/memories"
+          secondaryLabel="Back to Memories"
+        />
       </div>
     </div>
   );

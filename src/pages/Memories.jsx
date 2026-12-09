@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles } from 'lucide-react';
 import { getStoryStore, STORE_UPDATED_EVENT } from '../services/localStore';
 import { useSiteSettings } from '../hooks/useSiteSettings';
 import { AnimatedTimeline } from '../components/animations/AnimatedTimeline';
 import { TextReveal } from '../components/animations/TextReveal';
-import { ScrollReveal } from '../components/animations/ScrollReveal';
+import { ChapterNextCard } from '../components/common/ChapterNextCard';
 import { Lightbox } from '../components/common/Lightbox';
 import { EmptyState } from '../components/common/LoadingState';
 import { formatEditorialDate } from '../utils/dateUtils';
@@ -85,24 +83,15 @@ export default function Memories() {
           )}
         </div>
 
-        <ScrollReveal className="mt-20 rounded-3xl border border-champagne/30 bg-cream/70 p-8 text-center shadow-soft sm:p-12">
-          <Sparkles className="mx-auto h-6 w-6 text-champagne-dark" />
-          <h2 className="mt-3 font-serif text-2xl text-burgundy sm:text-3xl">
-            Ready for a Little Surprise?
-          </h2>
-          <p className="mx-auto mt-2 max-w-lg text-sm text-ink-muted">
-            Next up: shake your phone (or tap the button) to uncover hidden notes, compliments, and keepsakes.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link to="/surprises" className="btn-romantic">
-              <span>Discover Hidden Surprises</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link to="/gallery" className="btn-champagne">
-              Browse Full Gallery
-            </Link>
-          </div>
-        </ScrollReveal>
+        <ChapterNextCard
+          eyebrow="Next Chapter"
+          title="Explore the Photo Gallery"
+          description="Browse every favorite frame in our editorial collection before uncovering hidden surprises."
+          primaryTo="/gallery"
+          primaryLabel="Open Photo Gallery"
+          secondaryTo="/surprises"
+          secondaryLabel="Discover Surprises"
+        />
       </div>
 
       <Lightbox

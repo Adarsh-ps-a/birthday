@@ -180,6 +180,23 @@ export function MusicPlayerProvider({ children }) {
     };
   }, [fetchTracks, loadAndPlayTrack, stopProgressLoop]);
 
+  const startPlayback = useCallback(() => {
+    setPlaybackError(null);
+    userPausedRef.current = false;
+    setAutoplayBlocked(false);
+    const active = currentTrackRef.current || tracksRef.current[0];
+    if (!active) return;
+
+    if (!howlRef.current) {
+      loadAndPlayTrack(active, true);
+      return;
+    }
+
+    if (!howlRef.current.playing()) {
+      howlRef.current.play();
+    }
+  }, [loadAndPlayTrack]);
+
   const togglePlay = useCallback(() => {
     setPlaybackError(null);
     const active = currentTrackRef.current || tracksRef.current[0];
@@ -294,6 +311,7 @@ export function MusicPlayerProvider({ children }) {
         progress,
         duration,
         togglePlay,
+        startPlayback,
         playTrack,
         nextTrack,
         prevTrack,

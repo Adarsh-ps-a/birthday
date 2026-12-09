@@ -3,6 +3,7 @@ import { Expand } from 'lucide-react';
 import { getStoryStore, STORE_UPDATED_EVENT } from '../services/localStore';
 import { TextReveal } from '../components/animations/TextReveal';
 import { ImageMaskReveal } from '../components/animations/ImageMaskReveal';
+import { ChapterNextCard } from '../components/common/ChapterNextCard';
 import { Lightbox } from '../components/common/Lightbox';
 import { EmptyState } from '../components/common/LoadingState';
 
@@ -87,6 +88,16 @@ export default function Gallery() {
             </div>
           )}
         </div>
+
+        <ChapterNextCard
+          eyebrow="Next Chapter"
+          title="Uncover Hidden Surprises"
+          description="Give your phone a gentle shake—or tap to reveal—for love notes and favorite moments."
+          primaryTo="/surprises"
+          primaryLabel="Go to Hidden Surprises"
+          secondaryTo="/birthday"
+          secondaryLabel="View Countdown"
+        />
       </div>
 
       <Lightbox
