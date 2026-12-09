@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Expand } from 'lucide-react';
 import { getStoryStore, STORE_UPDATED_EVENT } from '../services/localStore';
-import { TextReveal } from '../components/animations/TextReveal';
 import { ImageMaskReveal } from '../components/animations/ImageMaskReveal';
+import { BirthdayHeader } from '../components/common/BirthdayHeader';
 import { ChapterNextCard } from '../components/common/ChapterNextCard';
 import { Lightbox } from '../components/common/Lightbox';
 import { EmptyState } from '../components/common/LoadingState';
@@ -27,17 +27,12 @@ export default function Gallery() {
   return (
     <div className="py-16 sm:py-24">
       <div className="editorial-container">
-        <header className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.28em] text-rose-deep">
-            Editorial Collection
-          </p>
-          <h1 className="mt-3 font-serif text-4xl text-burgundy sm:text-5xl">
-            <TextReveal text="Photo Gallery" mode="words" as="span" />
-          </h1>
-          <p className="mt-4 text-base text-ink-muted">
-            Tap any frame to open the full-screen viewer. Swipe or use arrow keys to move through the collection.
-          </p>
-        </header>
+        <BirthdayHeader
+          sectionLabel="Birthday Photo Gallery"
+          title="Favorite Frames & Smiles"
+          description="Tap any photograph to open it full-screen. Swipe or use arrow keys to browse."
+          confettiOnMount="small"
+        />
 
         <div className="mt-14">
           {photos.length === 0 ? (
@@ -90,11 +85,11 @@ export default function Gallery() {
         </div>
 
         <ChapterNextCard
-          eyebrow="Next Chapter"
-          title="Uncover Hidden Surprises"
-          description="Give your phone a gentle shake—or tap to reveal—for love notes and favorite moments."
+          eyebrow="Birthday Treats"
+          title="Uncover Your Birthday Surprises"
+          description="Give your phone a gentle shake—or tap to reveal—for birthday notes and favorite moments."
           primaryTo="/surprises"
-          primaryLabel="Go to Hidden Surprises"
+          primaryLabel="Go to Birthday Surprises"
           secondaryTo="/birthday"
           secondaryLabel="View Countdown"
         />

@@ -1,12 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Heart, Music2, Sparkles } from 'lucide-react';
+import { Heart, Music2, PartyPopper } from 'lucide-react';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
 import { useMusicPlayer } from '../../hooks/useMusicPlayer';
 import { FloatingPetals } from './FloatingPetals';
 import { celebrate, prefersReducedMotion } from '../../utils/celebration';
 
 /**
- * Romantic Tap-to-Open entrance screen.
+ * Romantic Tap-to-Open birthday entrance screen.
  * Guarantees Manam-mozhiyil-pesum.mp3 begins playing reliably on the user's
  * very first tap across iOS Safari, Android Chrome, and desktop browsers.
  */
@@ -22,7 +22,8 @@ export function WelcomeEntrance({ isOpen, onEnter }) {
 
   const handleEnter = () => {
     startPlayback();
-    celebrate('subtle');
+    celebrate('birthday');
+    setTimeout(() => celebrate('fireworks'), 350);
     onEnter?.();
   };
 
@@ -32,7 +33,7 @@ export function WelcomeEntrance({ isOpen, onEnter }) {
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Enter birthday story"
+          aria-label="Open birthday surprise"
           initial={{ opacity: 1 }}
           exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.03 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
@@ -45,7 +46,7 @@ export function WelcomeEntrance({ isOpen, onEnter }) {
             initial={reduced ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex max-w-lg flex-col items-center"
+            className="relative z-10 flex max-w-xl flex-col items-center"
           >
             {/* Wax-Seal Inspired Heart Emblem */}
             <div className="flex h-20 w-20 items-center justify-center rounded-full border border-champagne/60 bg-burgundy/80 shadow-cinema ring-4 ring-champagne/15">
@@ -53,15 +54,16 @@ export function WelcomeEntrance({ isOpen, onEnter }) {
             </div>
 
             <p className="mt-8 text-xs font-medium uppercase tracking-[0.34em] text-champagne-light">
-              For {displayName}
+              A Special Birthday Surprise
             </p>
 
-            <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-ivory sm:text-5xl">
-              {settings?.hero_subtitle || 'Written in Moments, Kept for Always'}
+            <h2 className="mt-4 font-serif text-5xl font-semibold leading-[1.08] text-ivory sm:text-6xl md:text-7xl">
+              Happy Birthday,{' '}
+              <span className="mt-1 block italic text-champagne-light">{displayName}</span>
             </h2>
 
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-ivory/75 sm:text-base">
-              Turn your sound up and tap anywhere to step inside.
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-ivory/80 sm:text-base">
+              Turn your sound up and tap anywhere to open your birthday celebration.
             </p>
 
             <button
@@ -73,8 +75,8 @@ export function WelcomeEntrance({ isOpen, onEnter }) {
               }}
               className="mt-9 inline-flex items-center gap-2.5 rounded-full border border-champagne/70 bg-champagne px-8 py-4 text-sm font-medium tracking-wide text-charcoal shadow-cinema transition-all duration-300 hover:bg-champagne-light focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-light"
             >
-              <Sparkles className="h-4 w-4" />
-              <span>Tap to Open Your Story</span>
+              <PartyPopper className="h-4 w-4" />
+              <span>Open Your Birthday Surprise</span>
             </button>
 
             <div className="mt-6 inline-flex items-center gap-2 text-xs text-champagne-light/80">

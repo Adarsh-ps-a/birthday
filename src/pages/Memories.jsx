@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getStoryStore, STORE_UPDATED_EVENT } from '../services/localStore';
 import { useSiteSettings } from '../hooks/useSiteSettings';
 import { AnimatedTimeline } from '../components/animations/AnimatedTimeline';
-import { TextReveal } from '../components/animations/TextReveal';
+import { BirthdayHeader } from '../components/common/BirthdayHeader';
 import { ChapterNextCard } from '../components/common/ChapterNextCard';
 import { Lightbox } from '../components/common/Lightbox';
 import { EmptyState } from '../components/common/LoadingState';
@@ -50,23 +50,15 @@ export default function Memories() {
   return (
     <div className="py-16 sm:py-24">
       <div className="editorial-container">
-        <header className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.28em] text-rose-deep">
-            Personal Story Timeline
-          </p>
-          <h1 className="mt-3 font-serif text-4xl text-burgundy sm:text-5xl">
-            <TextReveal text="Our Memories" mode="words" as="span" />
-          </h1>
-          <TextReveal
-            text={
-              settings?.story_intro_text ||
-              'Every chapter, photograph, and quiet milestone that brought us here.'
-            }
-            mode="blur"
-            delay={0.2}
-            className="mt-4 text-base leading-relaxed text-ink-muted"
-          />
-        </header>
+        <BirthdayHeader
+          sectionLabel="Birthday Memories"
+          title="Our Favorite Moments Together"
+          description={
+            settings?.story_intro_text ||
+            'Every photograph, birthday wish, and quiet milestone worth celebrating today.'
+          }
+          confettiOnMount="birthday"
+        />
 
         <div className="mt-14">
           {memories.length === 0 ? (
@@ -84,13 +76,13 @@ export default function Memories() {
         </div>
 
         <ChapterNextCard
-          eyebrow="Next Chapter"
-          title="Explore the Photo Gallery"
-          description="Browse every favorite frame in our editorial collection before uncovering hidden surprises."
+          eyebrow="Keep Celebrating"
+          title="Explore Your Birthday Photo Gallery"
+          description="Browse every favorite frame before uncovering hidden birthday surprises."
           primaryTo="/gallery"
           primaryLabel="Open Photo Gallery"
           secondaryTo="/surprises"
-          secondaryLabel="Discover Surprises"
+          secondaryLabel="Birthday Surprises"
         />
       </div>
 

@@ -1,6 +1,6 @@
 import { Disc3, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import { useMusicPlayer } from '../hooks/useMusicPlayer';
-import { TextReveal } from '../components/animations/TextReveal';
+import { BirthdayHeader } from '../components/common/BirthdayHeader';
 import { ChapterNextCard } from '../components/common/ChapterNextCard';
 import { prefersReducedMotion } from '../utils/celebration';
 
@@ -38,17 +38,12 @@ export default function Music() {
   return (
     <div className="py-16 sm:py-24">
       <div className="editorial-container max-w-4xl">
-        <header className="text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.28em] text-rose-deep">
-            Personal Soundtrack
-          </p>
-          <h1 className="mt-3 font-serif text-4xl text-burgundy sm:text-5xl">
-            <TextReveal text="Music for Every Chapter" mode="words" as="span" />
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base text-ink-muted">
-            Your soundtrack stays with you gently across every page of the story.
-          </p>
-        </header>
+        <BirthdayHeader
+          sectionLabel="Birthday Soundtrack"
+          title="Your Birthday Song"
+          description="A special melody playing gently while you celebrate across every page."
+          confettiOnMount="small"
+        />
 
         {playbackError && (
           <div
@@ -238,13 +233,13 @@ export default function Music() {
         </section>
 
         <ChapterNextCard
-          eyebrow="Anticipation"
+          eyebrow="Midnight Surprise"
           title="Check the Birthday Countdown"
-          description="See how close we are to unlocking your private midnight photo reveal."
+          description="See how close we are to unlocking your private midnight birthday reveal."
           primaryTo="/birthday"
-          primaryLabel="Open Countdown"
+          primaryLabel="Open Birthday Countdown"
           secondaryTo="/memories"
-          secondaryLabel="Back to Memories"
+          secondaryLabel="See Birthday Memories"
         />
       </div>
     </div>

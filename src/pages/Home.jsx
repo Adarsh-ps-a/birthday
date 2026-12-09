@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
-import { ArrowRight, Heart, Pause, Play } from 'lucide-react';
+import { ArrowRight, Heart, PartyPopper, Pause, Play } from 'lucide-react';
 import { useSiteSettings } from '../hooks/useSiteSettings';
 import { useMusicPlayer } from '../hooks/useMusicPlayer';
 import { FloatingPetals } from '../components/common/FloatingPetals';
@@ -19,23 +19,23 @@ gsap.registerPlugin(ScrollTrigger);
 const STORY_CHAPTERS = [
   {
     id: 'ch-1',
-    eyebrow: 'Chapter I · Curiosity',
-    title: 'A Little World Built Just for You',
-    body: 'Every page ahead holds something chosen with intention—quiet photographs, small surprises waiting behind a shake of your phone, and music curated just for you.',
+    eyebrow: 'Birthday Wish I',
+    title: 'Celebrating Everything You Are',
+    body: 'Today is all about you—every photograph, surprise note, and song here was gathered to celebrate your smile, your warmth, and another bright year ahead.',
     image_url: '/placeholders/assets/memory-1.jpg',
   },
   {
     id: 'ch-2',
-    eyebrow: 'Chapter II · Memories',
-    title: 'The Moments That Built Our Life',
-    body: 'Not just the headline milestones, but the unhurried afternoons, shared laughter, and little rituals that make ordinary days feel extraordinary.',
+    eyebrow: 'Birthday Wish II',
+    title: 'The Moments That Built Our Happiness',
+    body: 'Not just the big milestones, but the unhurried afternoons, shared laughter, and little rituals that make every day with you feel like a gift.',
     image_url: '/placeholders/assets/photo_2026-12-09%2002.41.49.jpeg',
   },
   {
     id: 'ch-3',
-    eyebrow: 'Chapter III · Anticipation',
-    title: 'One Final Keepsake at Midnight',
-    body: 'When the countdown reaches your birthday, a private cinema reveal unlocks with photographs and a letter saved strictly for that moment.',
+    eyebrow: 'Birthday Wish III',
+    title: 'One Final Birthday Reveal at Midnight',
+    body: 'When the countdown hits midnight, a private birthday slideshow and letter unlock just for you.',
     image_url: '/placeholders/assets/photo_2026-12-09%2002.42.18.jpeg',
   },
 ];
@@ -116,7 +116,7 @@ export default function Home() {
   }, []);
 
   const handleStartStory = () => {
-    celebrate('subtle');
+    celebrate('birthday');
     navigate('/memories');
   };
 
@@ -175,7 +175,7 @@ export default function Home() {
             {settings?.hero_subtitle || 'Written in Moments, Kept for Always'}
           </p>
 
-          <h1 className="mt-5 font-serif text-5xl font-medium leading-[1.08] text-ivory drop-shadow-[0_4px_24px_rgba(22,20,20,0.6)] sm:text-6xl md:text-7xl">
+          <h1 className="mt-5 font-serif text-6xl font-semibold leading-[1.04] text-ivory drop-shadow-[0_4px_24px_rgba(22,20,20,0.65)] sm:text-7xl md:text-8xl">
             <TextReveal text="Happy Birthday," mode="words" as="span" className="block" />
             <span className="mt-1 block italic text-champagne-light">
               <TextReveal text={displayName} mode="chars" as="span" delay={0.3} stagger={0.04} />
@@ -202,8 +202,17 @@ export default function Home() {
               onClick={handleStartStory}
               className="btn-romantic group border border-champagne/40 px-8 py-4 text-base shadow-cinema"
             >
-              <span>Start Our Story</span>
+              <span>Celebrate & See Memories</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => celebrate('birthday')}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-champagne/60 bg-charcoal/45 px-6 py-4 text-sm font-medium tracking-wide text-champagne-light backdrop-blur-md shadow-soft transition-all duration-300 hover:border-champagne hover:bg-charcoal/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+            >
+              <PartyPopper className="h-4 w-4" />
+              <span>Pop Confetti</span>
             </button>
 
             <button
@@ -216,19 +225,19 @@ export default function Home() {
               {isPlaying ? (
                 <>
                   <Pause className="h-4 w-4" />
-                  <span>Pause Soundtrack</span>
+                  <span>Pause Music</span>
                 </>
               ) : (
                 <>
                   <Play className="h-4 w-4" />
-                  <span>{currentTrack ? 'Play Soundtrack' : 'Start Music'}</span>
+                  <span>{currentTrack ? 'Play Music' : 'Start Music'}</span>
                 </>
               )}
             </button>
           </motion.div>
 
           <p className="mt-6 text-xs tracking-wide text-ivory/80 drop-shadow-[0_1px_8px_rgba(22,20,20,0.6)]">
-            Scroll gently to preview the chapters · Soundtrack plays automatically (tap anywhere if your browser pauses audio)
+            Scroll down to celebrate more birthday moments · Happy Birthday!
           </p>
         </div>
       </section>
@@ -237,17 +246,17 @@ export default function Home() {
 
       <div className="bg-cream/45 pb-16 sm:pb-24">
         <PhotoCollageAnimation
-          subtitle="Keepsake Frames"
-          title="Small Pieces of a Much Larger Story"
+          subtitle="Happy Birthday Moments"
+          title={`Celebrating You Today, ${displayName}`}
           photos={collagePhotos}
         />
         <div className="editorial-container">
           <ChapterNextCard
-            eyebrow="Chapter I"
-            title="Walk Through Our Memories"
-            description="Follow our timeline of photographs, dates, and little personal notes."
+            eyebrow="Birthday Celebration"
+            title="Celebrate Our Favorite Memories"
+            description="Browse our favorite photographs, birthday dates, and personal notes."
             primaryTo="/memories"
-            primaryLabel="Open Our Memories"
+            primaryLabel="Open Birthday Memories"
             secondaryTo="/birthday"
             secondaryLabel="See Birthday Countdown"
           />

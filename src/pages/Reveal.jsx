@@ -114,7 +114,7 @@ export default function Reveal() {
       setSlideIdx(0);
       setIsPaused(false);
       setStage('slideshow');
-      celebrate('subtle');
+      celebrate('birthday');
     } else {
       setStage('finale');
       celebrate('grand');
@@ -237,14 +237,14 @@ export default function Reveal() {
               className="mx-auto max-w-2xl text-center"
             >
               <p className="text-xs uppercase tracking-[0.35em] text-champagne-light">
-                Private Keepsake
+                Birthday Surprise Reveal
               </p>
-              <h1 className="mt-5 font-serif text-4xl leading-tight text-ivory sm:text-6xl">
+              <h1 className="mt-5 font-serif text-5xl leading-tight text-ivory sm:text-7xl">
                 {payload?.finalRevealTitle ||
                   `Happy Birthday, ${settings?.wife_name || '[Her Name]'}`}
               </h1>
-              <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-ivory/75">
-                Every frame here is a piece of how deeply you are loved. Sit back and watch our story unfold.
+              <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-ivory/80">
+                Every frame here celebrates you and how deeply you are loved. Sit back and enjoy your birthday surprise.
               </p>
 
               <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">

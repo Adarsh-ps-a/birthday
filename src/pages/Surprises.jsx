@@ -13,7 +13,7 @@ import {
 import { getStoryStore, STORE_UPDATED_EVENT } from '../services/localStore';
 import { useShakeDetection } from '../hooks/useShakeDetection';
 import { celebrate } from '../utils/celebration';
-import { TextReveal } from '../components/animations/TextReveal';
+import { BirthdayHeader } from '../components/common/BirthdayHeader';
 import { ChapterNextCard } from '../components/common/ChapterNextCard';
 import { EmptyState } from '../components/common/LoadingState';
 
@@ -93,17 +93,12 @@ export default function Surprises() {
   return (
     <div className="py-16 sm:py-24">
       <div className="editorial-container max-w-3xl">
-        <header className="text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.28em] text-rose-deep">
-            Interactive Keepsakes
-          </p>
-          <h1 className="mt-3 font-serif text-4xl text-burgundy sm:text-5xl">
-            <TextReveal text="Hidden Surprises" mode="words" as="span" />
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base text-ink-muted">
-            Give your phone a gentle shake—or tap the button below—to uncover a random love note, compliment, or memory.
-          </p>
-        </header>
+        <BirthdayHeader
+          sectionLabel="Birthday Surprises"
+          title="Shake or Tap for a Surprise"
+          description="Give your phone a gentle shake—or tap the button below—to uncover a birthday love note, compliment, or memory."
+          confettiOnMount="small"
+        />
 
         {surprises.length === 0 ? (
           <EmptyState
@@ -255,13 +250,13 @@ export default function Surprises() {
         )}
 
         <ChapterNextCard
-          eyebrow="Next Chapter"
-          title="The Midnight Countdown"
+          eyebrow="Birthday Countdown"
+          title="The Midnight Birthday Reveal"
           description="Head over to see when your final birthday surprise unlocks."
           primaryTo="/birthday"
           primaryLabel="View Birthday Countdown"
           secondaryTo="/music"
-          secondaryLabel="Open Music Player"
+          secondaryLabel="Open Birthday Music"
         />
       </div>
     </div>

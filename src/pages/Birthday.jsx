@@ -5,7 +5,7 @@ import { useBirthdayUnlock } from '../hooks/useBirthdayUnlock';
 import { useSiteSettings } from '../hooks/useSiteSettings';
 import { celebrate } from '../utils/celebration';
 import { formatDateTimeInZone } from '../utils/dateUtils';
-import { TextReveal } from '../components/animations/TextReveal';
+import { BirthdayHeader } from '../components/common/BirthdayHeader';
 import { ErrorState, LoadingState } from '../components/common/LoadingState';
 
 export default function Birthday() {
@@ -40,17 +40,12 @@ export default function Birthday() {
   return (
     <div className="py-16 sm:py-24">
       <div className="editorial-container max-w-3xl">
-        <header className="text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.28em] text-rose-deep">
-            Anticipation
-          </p>
-          <h1 className="mt-3 font-serif text-4xl text-burgundy sm:text-5xl">
-            <TextReveal text="The Birthday Reveal" mode="words" as="span" />
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base text-ink-muted">
-            Something unforgettable is waiting behind the clock—guarded until the exact moment your birthday begins.
-          </p>
-        </header>
+        <BirthdayHeader
+          sectionLabel="Birthday Countdown"
+          title="Your Final Birthday Reveal"
+          description="Something unforgettable is waiting behind the clock—ready the exact moment your birthday begins."
+          confettiOnMount={unlocked ? 'birthday' : 'small'}
+        />
 
         {loading ? (
           <LoadingState message="Checking the midnight clock…" />
